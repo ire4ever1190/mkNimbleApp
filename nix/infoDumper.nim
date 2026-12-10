@@ -2,7 +2,7 @@
 # installed)
 
 import std/[json, paths, files]
-import system/nimscript
+import system/nimscript except task
 
 let file = Path"@NIMBLE_FILE"
 
@@ -12,6 +12,9 @@ let file = Path"@NIMBLE_FILE"
 
 const
   commandLineParams*: seq[string] = @[]
+
+# Define task, otherwise it just echos out all the tasks
+template task*(args: varargs[untyped]): untyped = discard
 
 include "@NIMBLE_FILE"
 

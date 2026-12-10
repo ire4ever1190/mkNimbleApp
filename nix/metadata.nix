@@ -21,7 +21,7 @@ builtins.fromJSON (
       '';
 
       installPhase = ''
-         ./infoDumper > $out
+        ./infoDumper > $out
       '';
     }
   )

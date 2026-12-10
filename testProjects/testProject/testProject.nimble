@@ -13,3 +13,6 @@ bin           = @["testProject"]
 requires "nim >= 2.2.6"
 requires "anano"
 requires "gh:ire4ever1190/nort"
+
+task foo, "Test having a tas k":
+  echo "Does foo"
