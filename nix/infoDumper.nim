@@ -16,6 +16,10 @@ const
 # Define task, otherwise it just echos out all the tasks
 template task*(args: varargs[untyped]): untyped = discard
 
+# Extra sugar nimble has
+template before*(action: untyped, body: untyped): untyped = discard
+template after*(action: untyped, body: untyped): untyped = discard
+
 include "@NIMBLE_FILE"
 
 echo %*{
