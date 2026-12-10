@@ -6,6 +6,13 @@ import system/nimscript
 
 let file = Path"@NIMBLE_FILE"
 
+# Include some exports that nimbscriptapi has.
+# https://github.com/nim-lang/nimble/blob/master/src/nimblepkg/nimscriptapi.nim
+# They dont need to be real, they just need to exst
+
+const
+  commandLineParams*: seq[string] = @[]
+
 include "@NIMBLE_FILE"
 
 echo %*{
