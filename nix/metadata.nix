@@ -11,12 +11,17 @@ builtins.fromJSON (
         nim
       ];
       src = src;
-      installPhase = ''
+      dontCheck = true;
+      buildPhase = ''
         # Macro can't be used to include the file dynamically, so replace it in the source
         echo sed s/@NIMBLE_FILE/$(find -name *.nimble)/
         sed s!@NIMBLE_FILE!$(find -name *.nimble)! ${./infoDumper.nim} > infoDumper.nim
 
-        nim r --nimcache:$(mktemp -d) infoDumper.nim > $out
+        nim c --nimcache:$(mktemp -d) infoDumper.nim
+      '';
+
+      installPhase = ''
+         ./infoDumper > $out
       '';
     }
   )
