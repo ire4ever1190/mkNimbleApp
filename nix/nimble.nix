@@ -137,11 +137,18 @@ pkgs.stdenv.mkDerivation (
         done
       } > nimble.paths
     '';
-    buildPhase = ''
-      runHook preBuild
+
+    configurePhase = ''
+      runHook preConfigurePhase
       export HOME=$(mktemp -d)
       ${setupNimbleDir}
       export NIMBLE_ARGS="--useSystemNim --nim:${pkgs.nim}/bin/nim --nimcache:$(mktemp -d)"
+
+      runHook postConfigurePhase
+    '';
+
+    buildPhase = ''
+      runHook preBuild
 
       nimble $NIMBLE_ARGS -d:release build
 
