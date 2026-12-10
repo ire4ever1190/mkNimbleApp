@@ -99,6 +99,7 @@ let
     "nativeBuildInputs"
     "nimbleLock"
     "nimbleHash"
+    "nimbleArgs"
     "src"
   ];
 
@@ -142,7 +143,7 @@ pkgs.stdenv.mkDerivation (
       runHook preConfigurePhase
       export HOME=$(mktemp -d)
       ${setupNimbleDir}
-      export NIMBLE_ARGS="--useSystemNim --nim:${pkgs.nim}/bin/nim --nimcache:$(mktemp -d)"
+      export NIMBLE_ARGS="--useSystemNim --nim:${pkgs.nim}/bin/nim --nimcache:$(mktemp -d) ${userArgs.nimbleArgs or ""}"
 
       runHook postConfigurePhase
     '';

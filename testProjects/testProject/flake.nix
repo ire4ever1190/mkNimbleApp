@@ -29,6 +29,7 @@
         packages.default = pkgs.mkNimbleApp {
           src = ./.;
           nimbleHash = "sha256-mTUiJkJjnyOwCn/G0G+Nx07v0g1pqR1bEavzmiE8cQY";
+          nimbleArgs = "-d:customFlag";
         };
       }
     );
