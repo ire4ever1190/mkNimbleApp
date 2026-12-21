@@ -21,7 +21,7 @@ let
         mercurial
 
         jq
-        cacert
+        nimble.cacert
       ];
       impureEnvVars = [ "NIX_SSL_CERT_FILE" ];
       buildPhase = ''
