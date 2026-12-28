@@ -126,6 +126,10 @@ pkgs.stdenv.mkDerivation (
     version = metadata.version;
     nativeBuildInputs = mergedNativeBuildInputs;
     src = src;
+
+    stripAllList = [ "bin" ];
+    disallowedReferences = [ deps ];
+
     shellHook = ''
       ${setupNimbleDir}
 
