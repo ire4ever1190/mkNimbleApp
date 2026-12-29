@@ -2,6 +2,7 @@
 
 let
   getNimbleMetadata = pkgs.callPackage ./metadata.nix { };
+  getNimbleLockDeps = pkgs.callPackage ./lockDeps.nix { };
 
   # Function that creates a derivation containing the dependencies for a nimble project.
   # Can be copied into a folder called `nimbledeps` inside a project to give it isolated dependencies
@@ -83,10 +84,16 @@ let
       ''
     else
       userArgs.src;
-  deps = getNimbleDeps {
-    inherit src;
-    hash = userArgs.nimbleHash;
-  };
+  lockFile = if userArgs ? nimbleLock then userArgs.nimbleLock else "${userArgs.src}/nimble.lock";
+  # Omitting nimbleHash selects the experimental lockfile-driven dependency build.
+  deps =
+    if userArgs ? nimbleHash then
+      getNimbleDeps {
+        inherit src;
+        hash = userArgs.nimbleHash;
+      }
+    else
+      getNimbleLockDeps { inherit src lockFile; };
   metadata = getNimbleMetadata { inherit src; };
   defaultNativeBuildInputs = with pkgs; [
     nimble
@@ -95,7 +102,7 @@ let
   ];
   mergedNativeBuildInputs = defaultNativeBuildInputs ++ (userArgs.nativeBuildInputs or [ ]);
 
-  userArgsWithoutNativeBuildInputs = builtins.removeAttrs userArgs [
+  userArgsWithoutNativeBuildInputs = removeAttrs userArgs [
     "nativeBuildInputs"
     "nimbleLock"
     "nimbleHash"

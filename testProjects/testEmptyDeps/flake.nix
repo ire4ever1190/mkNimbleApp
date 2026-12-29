@@ -21,13 +21,12 @@
       let
         pkgs = import nixpkgs {
           inherit system;
-          overlays = [nimbleUtils.overlays.default];
+          overlays = [ nimbleUtils.overlays.default ];
         };
       in
       {
         packages.default = pkgs.mkNimbleApp {
           src = ./.;
-          nimbleHash = "sha256-qaoVDxcYDZJG99TwK4IR8TxBAMJKEVzSmJNyFQt52iI=";
         };
       }
     );
