@@ -34,7 +34,9 @@ in
     src = ./.;
   
     # The first run WILL fail, just paste the given hash in after aftwards.
-    # This stores the hash of your dependencies
+    # This stores the hash of your dependencies.
+    # You can also remove this and use the experimental downloader that fetches everything via nix,
+    # saves needing to maintain the hash
     nimbleHash = ""; 
   
     meta = {

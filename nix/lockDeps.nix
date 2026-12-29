@@ -13,7 +13,7 @@ let
   fetched = pkgs.lib.mapAttrs (
     name: dep:
     if dep.downloadMethod == "git" then
-      builtins.fetchGit {
+      fetchGit {
         url = dep.url;
         rev = dep.vcsRevision;
         submodules = true;

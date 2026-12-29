@@ -102,7 +102,7 @@ let
   ];
   mergedNativeBuildInputs = defaultNativeBuildInputs ++ (userArgs.nativeBuildInputs or [ ]);
 
-  userArgsWithoutNativeBuildInputs = builtins.removeAttrs userArgs [
+  userArgsWithoutNativeBuildInputs = removeAttrs userArgs [
     "nativeBuildInputs"
     "nimbleLock"
     "nimbleHash"
