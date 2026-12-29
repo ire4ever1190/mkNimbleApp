@@ -22,7 +22,7 @@ let
         mercurial
 
         jq
-        cacert
+        nimble.cacert
       ];
       impureEnvVars = [ "NIX_SSL_CERT_FILE" ];
       buildPhase = ''
@@ -133,6 +133,10 @@ pkgs.stdenv.mkDerivation (
     version = metadata.version;
     nativeBuildInputs = mergedNativeBuildInputs;
     src = src;
+
+    stripAllList = [ "bin" ];
+    disallowedReferences = [ deps ];
+
     shellHook = ''
       ${setupNimbleDir}
 
