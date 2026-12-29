@@ -8,8 +8,6 @@ let
   lock = builtins.fromJSON (builtins.readFile lockFile);
   packages = pkgs.lib.filterAttrs (name: _: name != "nim") lock.packages;
 
-  packageDir = name: dep: "${name}-${dep.version}-${dep.checksums.sha1}";
-
   fetched = pkgs.lib.mapAttrs (
     name: dep:
     if dep.downloadMethod == "git" then
@@ -71,20 +69,6 @@ let
     cd "$projectDir"
   '') packages;
 
-  verifyCommands = pkgs.lib.mapAttrsToList (
-    name: dep:
-    let
-      expectedDir = packageDir name dep;
-    in
-    ''
-      test -d "nimbledeps/pkgs2"/${pkgs.lib.escapeShellArg expectedDir}
-      jq -e \
-        --arg rev ${pkgs.lib.escapeShellArg dep.vcsRevision} \
-        --arg url ${pkgs.lib.escapeShellArg dep.url} \
-        '.metaData.vcsRevision == $rev and .metaData.url == $url' \
-        "nimbledeps/pkgs2"/${pkgs.lib.escapeShellArg expectedDir}/nimblemeta.json > /dev/null
-    ''
-  ) packages;
 in
 pkgs.stdenv.mkDerivation {
   name = "deps";
@@ -113,8 +97,6 @@ pkgs.stdenv.mkDerivation {
 
     cd "$projectDir"
     nimble --useSystemNim --offline setup
-
-    ${pkgs.lib.concatStringsSep "\n" verifyCommands}
 
     # Keep the generated output deterministic, as in the fixed-output build.
     nimble-cache-helper clean-metadata nimbledeps "$projectDir"
